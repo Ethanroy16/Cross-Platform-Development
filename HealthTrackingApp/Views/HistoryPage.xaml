@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:HealthTrackingApp.Controls"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:HistoryViewModel"
+    Title="{Binding Title}">
+
+    <Grid MaximumWidthRequest="720" Padding="24,16,24,0" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+
+        <HorizontalStackLayout Spacing="16">
+            <RadioButton Content="Last 7 days" GroupName="period" IsChecked="{Binding IsWeek}" />
+            <RadioButton Content="Last 30 days" GroupName="period" />
+        </HorizontalStackLayout>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource CardTitle}" Text="{Binding Summary}" />
+                <controls:TrendChart
+                    HeightRequest="160"
+                    Points="{Binding Points}"
+                    SemanticProperties.Description="{Binding Summary}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Button Grid.Row="2" Command="{Binding RecordCommand}" Text="Add a record" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Items}">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout ItemSpacing="8" Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label
+                    Padding="24"
+                    HorizontalTextAlignment="Center"
+                    Text="There are no records for this period." />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:HistoryItem">
+                    <Border Style="{StaticResource Card}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                            <Label Text="{Binding When}" VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="1"
+                                Style="{StaticResource CardTitle}"
+                                Text="{Binding Value}"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                IsVisible="{Binding HasNotes}"
+                                Style="{StaticResource SecondaryText}"
+                                Text="{Binding Notes}" />
+                            <HorizontalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="8">
+                                <Button
+                                    Command="{Binding EditCommand}"
+                                    SemanticProperties.Hint="Opens this record so you can change it"
+                                    Style="{StaticResource SmallButton}"
+                                    Text="Edit" />
+                                <Button
+                                    Command="{Binding DeleteCommand}"
+                                    SemanticProperties.Hint="Deletes this record"
+                                    Style="{StaticResource SmallDangerButton}"
+                                    Text="Delete" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</views:BasePage>

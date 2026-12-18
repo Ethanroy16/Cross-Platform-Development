@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.EditProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:EditProfileViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="8">
+
+            <!-- FIRST RUN -->
+
+            <VerticalStackLayout IsVisible="{Binding IsNewProfile}" Margin="0,0,0,12" Spacing="4">
+                <Label Style="{StaticResource PageTitle}" Text="Welcome" />
+                <Label
+                    Style="{StaticResource SecondaryText}"
+                    Text="Tell us about yourself and check your goals. Everything stays on this device, and you can change it later." />
+            </VerticalStackLayout>
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <Label Style="{StaticResource SectionTitle}" Text="Personal information" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Full name" />
+            <Entry
+                MaxLength="100"
+                SemanticProperties.Description="Full name"
+                Text="{Binding FullName}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Email address (optional)" />
+            <Entry
+                Keyboard="Email"
+                MaxLength="254"
+                SemanticProperties.Description="Email address, optional"
+                Text="{Binding Email}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Date of birth" />
+            <DatePicker Date="{Binding DateOfBirth}" SemanticProperties.Description="Date of birth" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Height (cm)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="5"
+                SemanticProperties.Description="Height in centimetres"
+                Text="{Binding HeightText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Weight (kg)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="5"
+                SemanticProperties.Description="Weight in kilograms"
+                Text="{Binding WeightText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Activity level" />
+            <Picker
+                Title="Choose activity level"
+                ItemsSource="{Binding ActivityLevels}"
+                SelectedItem="{Binding SelectedActivity}"
+                SemanticProperties.Description="Activity level" />
+
+
+            <!-- GOALS -->
+
+            <Label Margin="0,20,0,0" Style="{StaticResource SectionTitle}" Text="Goals" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Daily steps" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="6"
+                SemanticProperties.Description="Daily step goal"
+                Text="{Binding StepGoalText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Daily water (ml)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="5"
+                SemanticProperties.Description="Daily water goal in millilitres"
+                Text="{Binding WaterGoalText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Sleep (hours per night)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="4"
+                SemanticProperties.Description="Sleep goal in hours"
+                Text="{Binding SleepGoalText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Weekly exercise (minutes)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="4"
+                SemanticProperties.Description="Weekly exercise goal in minutes"
+                Text="{Binding ExerciseGoalText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Target weight (kg)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="5"
+                SemanticProperties.Description="Target weight in kilograms"
+                Text="{Binding TargetWeightText}" />
+
+
+            <!-- ACTIONS -->
+
+            <Label
+                IsVisible="{Binding HasErrors}"
+                Style="{StaticResource ErrorText}"
+                Text="{Binding ErrorMessage}" />
+
+            <Button
+                Margin="0,12,0,0"
+                Command="{Binding SaveCommand}"
+                Text="Save changes" />
+            <Button Command="{Binding CancelCommand}" IsVisible="{Binding CanCancel}" Style="{StaticResource SecondaryButton}" Text="Cancel" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:BasePage>

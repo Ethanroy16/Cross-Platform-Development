@@ -1,11 +1,109 @@
+# .NET MAUI / Visual Studio
+
 # Build outputs
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
 
 # User-specific files
 .vs/
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+launchSettings.local.json
+
+# Rider, VS Code and ReSharper
+.idea/
+.vscode/
+_ReSharper*/
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+
+# Build logs and diagnostics
+*.binlog
+*.log
+*.tlog
+*.pdb
+*.cache
+*.dmp
+
+# Test results and coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+
+# Sonar
+.sonarqube/
+.scannerwork/
+
+# Android
+*.apk
+*.aab
+*.idsig
+*.ap_
+*.dex
+
+# iOS and Mac Catalyst
+*.ipa
+*.app/
+*.dSYM/
+*.dSYM.zip
+*.xcarchive
+*.hmap
+xcuserdata/
+DerivedData/
+
+# Windows packages
+AppPackages/
+BundleArtifacts/
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+
+# Signing keys and secrets - never commit these
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.snk
+*.mobileprovision
+*.cer
+google-services.json
+GoogleService-Info.plist
+secrets.json
+.env
+
+# Local databases
+*.db3
+*.db
+*.sqlite
+*.sqlite3
 
 # OS-generated files
 .DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Office lock files
+~$*

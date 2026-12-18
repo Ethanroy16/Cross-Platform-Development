@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.RecordSleepPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:RecordSleepViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="8">
+
+            <Label Style="{StaticResource FieldLabel}" Text="Went to sleep" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <DatePicker Date="{Binding SleepDate}" SemanticProperties.Description="Date you went to sleep" />
+                <TimePicker
+                    Grid.Column="1"
+                    SemanticProperties.Description="Time you went to sleep"
+                    Time="{Binding SleepTime}" />
+            </Grid>
+
+            <Label Style="{StaticResource FieldLabel}" Text="Woke up" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <DatePicker Date="{Binding WakeDate}" SemanticProperties.Description="Date you woke up" />
+                <TimePicker
+                    Grid.Column="1"
+                    SemanticProperties.Description="Time you woke up"
+                    Time="{Binding WakeTime}" />
+            </Grid>
+
+            <Label Style="{StaticResource SecondaryText}" Text="{Binding DurationText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Sleep quality" />
+            <Picker
+                Title="Select sleep quality"
+                ItemsSource="{Binding Qualities}"
+                SelectedItem="{Binding SelectedQuality}"
+                SemanticProperties.Description="Sleep quality" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Night-time awakenings" />
+            <HorizontalStackLayout Spacing="16">
+                <Stepper
+                    Maximum="10"
+                    Minimum="0"
+                    SemanticProperties.Description="Night-time awakenings"
+                    Value="{Binding Awakenings}" />
+                <Label Text="{Binding AwakeningsText}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Style="{StaticResource FieldLabel}" Text="Did you have a nap?" VerticalOptions="Center" />
+                <Switch
+                    Grid.Column="1"
+                    IsToggled="{Binding HadNap}"
+                    SemanticProperties.Description="Had a nap" />
+            </Grid>
+
+            <Label Style="{StaticResource FieldLabel}" Text="Caffeine before bed" />
+            <Picker
+                Title="Select amount"
+                ItemsSource="{Binding CaffeineOptions}"
+                SelectedItem="{Binding SelectedCaffeine}"
+                SemanticProperties.Description="Caffeine before bed" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Notes (optional)" />
+            <Editor
+                MaxLength="500"
+                Placeholder="How did you sleep?"
+                SemanticProperties.Description="Notes, optional"
+                Text="{Binding Notes}" />
+
+            <Label
+                IsVisible="{Binding HasErrors}"
+                Style="{StaticResource ErrorText}"
+                Text="{Binding ErrorMessage}" />
+
+            <Button
+                Margin="0,12,0,0"
+                Command="{Binding SaveCommand}"
+                Text="Save sleep" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:BasePage>

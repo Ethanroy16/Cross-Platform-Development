@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.AddExercisePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:AddExerciseViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="8">
+
+            <Label Style="{StaticResource FieldLabel}" Text="Exercise type" />
+            <Picker
+                Title="Choose an exercise"
+                ItemsSource="{Binding ExerciseTypes}"
+                SelectedItem="{Binding SelectedType}"
+                SemanticProperties.Description="Exercise type" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Started" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <DatePicker Date="{Binding StartDate}" SemanticProperties.Description="Start date" />
+                <TimePicker
+                    Grid.Column="1"
+                    SemanticProperties.Description="Start time"
+                    Time="{Binding StartTime}" />
+            </Grid>
+
+            <Label Style="{StaticResource FieldLabel}" Text="Finished" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <DatePicker Date="{Binding EndDate}" SemanticProperties.Description="End date" />
+                <TimePicker
+                    Grid.Column="1"
+                    SemanticProperties.Description="End time"
+                    Time="{Binding EndTime}" />
+            </Grid>
+
+            <Label Style="{StaticResource FieldLabel}" Text="Intensity" />
+            <Picker
+                Title="Choose an intensity"
+                ItemsSource="{Binding Intensities}"
+                SelectedItem="{Binding SelectedIntensity}"
+                SemanticProperties.Description="Intensity" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Calories burned (optional)" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="6"
+                Placeholder="For example 320"
+                SemanticProperties.Description="Calories burned, optional"
+                Text="{Binding CaloriesText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Notes (optional)" />
+            <Editor
+                MaxLength="500"
+                Placeholder="Add any notes about your exercise"
+                SemanticProperties.Description="Notes, optional"
+                Text="{Binding Notes}" />
+
+            <Label
+                IsVisible="{Binding HasErrors}"
+                Style="{StaticResource ErrorText}"
+                Text="{Binding ErrorMessage}" />
+
+            <Button
+                Margin="0,12,0,0"
+                Command="{Binding SaveCommand}"
+                Text="Save exercise" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:BasePage>

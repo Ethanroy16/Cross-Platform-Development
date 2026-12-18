@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.ProgressPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:HealthTrackingApp.Controls"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:ProgressViewModel"
+    Title="Progress"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView>
+            <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource PageTitle}" Text="Progress" />
+                    <Label Style="{StaticResource SecondaryText}" Text="The last 7 days against your goals." />
+                </VerticalStackLayout>
+
+
+                <!-- WEEKLY GOALS -->
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Style="{StaticResource CardTitle}" Text="Steps" />
+                        <Label Style="{StaticResource BigNumber}" Text="{Binding StepsTotal}" />
+                        <ProgressBar Progress="{Binding StepsProgress}" SemanticProperties.Description="{Binding StepsGoalText}" />
+                        <Label Style="{StaticResource SecondaryText}" Text="{Binding StepsGoalText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Style="{StaticResource CardTitle}" Text="Exercise" />
+                        <Label Style="{StaticResource BigNumber}" Text="{Binding ExerciseTotal}" />
+                        <ProgressBar Progress="{Binding ExerciseProgress}" SemanticProperties.Description="{Binding ExerciseGoalText}" />
+                        <Label Style="{StaticResource SecondaryText}" Text="{Binding ExerciseGoalText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+
+                <!-- RECORD -->
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Command="{Binding RecordStepsCommand}" Text="Record steps" />
+                    <Button Grid.Column="1" Command="{Binding RecordWaterCommand}" Text="Record water" />
+                </Grid>
+
+
+                <!-- HISTORY AND TRENDS -->
+
+                <Label Style="{StaticResource SectionTitle}" Text="History and trends" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Metrics}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MetricLink">
+                            <Border Style="{StaticResource Card}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Style="{StaticResource CardTitle}" Text="{Binding Name}" />
+                                        <Label Style="{StaticResource SecondaryText}" Text="{Binding Summary}" />
+                                    </VerticalStackLayout>
+                                    <Label
+                                        Grid.Column="1"
+                                        Style="{StaticResource BigNumber}"
+                                        Text="›"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BottomNav Grid.Row="1" Selected="Progress" />
+
+    </Grid>
+
+</views:BasePage>

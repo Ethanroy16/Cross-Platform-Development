@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:HealthTrackingApp.Controls"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:HomeViewModel"
+    Title="Health overview"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView>
+            <VerticalStackLayout MaximumWidthRequest="1200" Padding="24" Spacing="16">
+
+                <!-- HEADER -->
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource PageTitle}" Text="Health overview" />
+                        <Label Style="{StaticResource SecondaryText}" Text="{Binding Greeting}" />
+                    </VerticalStackLayout>
+
+                    <Border
+                        Grid.Column="1"
+                        Padding="6"
+                        SemanticProperties.Description="Profile"
+                        SemanticProperties.Hint="Opens your profile, goals and settings"
+                        Style="{StaticResource IconCircle}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenProfileCommand}" />
+                        </Border.GestureRecognizers>
+                        <Image Aspect="AspectFit" Source="profile.png" />
+                    </Border>
+
+                </Grid>
+
+
+                <!-- One column on a phone. In a wide window the chart moves to a second column (see Styles.xaml). -->
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto" Style="{StaticResource DashboardGrid}">
+
+                    <!-- TODAY'S PROGRESS -->
+
+                    <Border Style="{StaticResource ProgressCard}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Style="{StaticResource ProgressCardTitle}" Text="Today's progress" />
+                                <Label Style="{StaticResource ProgressCardText}" Text="{Binding GoalsMetText}" />
+                            </VerticalStackLayout>
+                            <Label
+                                Grid.Column="1"
+                                Style="{StaticResource ProgressCardNumber}"
+                                Text="{Binding OverallProgressText}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- HEALTH TILES AND QUICK ADD -->
+
+                    <VerticalStackLayout Grid.Row="1" Spacing="12">
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="12"
+                            RowDefinitions="Auto,Auto"
+                            RowSpacing="12">
+
+                            <Border Style="{StaticResource StepsTile}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenStepsCommand}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource StepsTileText}" Text="🚶 Steps" />
+                                    <Label Style="{StaticResource TileNumber}" Text="{Binding StepsTile.Value}" />
+                                    <Label Style="{StaticResource SecondaryText}" Text="{Binding StepsTile.Caption}" />
+                                    <Label Style="{StaticResource StepsTileText}" Text="{Binding StepsTile.Status}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource WaterTile}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenWaterCommand}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource WaterTileText}" Text="💧 Water" />
+                                    <Label Style="{StaticResource TileNumber}" Text="{Binding WaterTile.Value}" />
+                                    <Label Style="{StaticResource SecondaryText}" Text="{Binding WaterTile.Caption}" />
+                                    <Label Style="{StaticResource WaterTileText}" Text="{Binding WaterTile.Status}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Style="{StaticResource SleepTile}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenSleepCommand}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource SleepTileText}" Text="💤 Sleep" />
+                                    <Label Style="{StaticResource TileNumber}" Text="{Binding SleepTile.Value}" />
+                                    <Label Style="{StaticResource SecondaryText}" Text="{Binding SleepTile.Caption}" />
+                                    <Label Style="{StaticResource SleepTileText}" Text="{Binding SleepTile.Status}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource HeartTile}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenHeartCommand}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Style="{StaticResource HeartTileText}" Text="❤️ Heart rate" />
+                                    <Label Style="{StaticResource TileNumber}" Text="{Binding HeartTile.Value}" />
+                                    <Label Style="{StaticResource SecondaryText}" Text="{Binding HeartTile.Caption}" />
+                                    <Label Style="{StaticResource HeartTileText}" Text="{Binding HeartTile.Status}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Button
+                                Command="{Binding AddWaterCommand}"
+                                SemanticProperties.Hint="Records it now, without opening a form"
+                                Style="{StaticResource SecondaryButton}"
+                                Text="{Binding AddWaterText}" />
+                            <Button
+                                Grid.Column="1"
+                                Command="{Binding UndoWaterCommand}"
+                                IsVisible="{Binding CanUndoWater}"
+                                SemanticProperties.Hint="Removes the water you just added"
+                                Style="{StaticResource SecondaryButton}"
+                                Text="Undo" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+
+                    <!-- STEPS CHART -->
+
+                    <Border Style="{StaticResource DashboardChart}">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Style="{StaticResource CardTitle}" Text="Steps" />
+                                    <Label Style="{StaticResource SecondaryText}" Text="Last 7 days" />
+                                </VerticalStackLayout>
+                                <Label
+                                    Grid.Column="1"
+                                    Style="{StaticResource CardTitle}"
+                                    Text="{Binding WeeklyStepsTotal}"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <controls:TrendChart
+                                Points="{Binding WeeklySteps}"
+                                SemanticProperties.Description="{Binding ChartDescription}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- MESSAGE -->
+
+                    <Border Style="{StaticResource DashboardMessage}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Style="{StaticResource CardTitle}" Text="{Binding StepsMessageTitle}" />
+                            <Label Text="{Binding StepsMessage}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BottomNav Grid.Row="1" Selected="Home" />
+
+    </Grid>
+
+</views:BasePage>

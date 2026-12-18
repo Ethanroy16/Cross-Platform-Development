@@ -4,29 +4,45 @@
     x:Class="HealthTrackingApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:HealthTrackingApp"
-    xmlns:view="clr-namespace:HealthTrackingApp.View"
-    Shell.FlyoutBehavior="Flyout">
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    Shell.FlyoutBehavior="Disabled">
 
-    <FlyoutItem Title="Home">
-        <ShellContent
-            Title="Dashboard"
-            ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage" />
-    </FlyoutItem>
+    <!-- The app opens on the first page in this file. -->
+    <ShellContent
+        Title="HealthTrack"
+        Route="startup"
+        ContentTemplate="{DataTemplate views:StartupPage}" />
 
-    <FlyoutItem Title="About">
-        <ShellContent
-            Title="About"
-            ContentTemplate="{DataTemplate view:About}"
-            Route="About" />
-    </FlyoutItem>
+    <ShellContent
+        Title="Set up your profile"
+        Route="setup"
+        ContentTemplate="{DataTemplate views:EditProfilePage}" />
 
-    <FlyoutItem Title="Settings">
-        <ShellContent
-            Title="Settings"
-            ContentTemplate="{DataTemplate view:Settings}"
-            Route="Settings" />
-    </FlyoutItem>
+    <!-- The five main pages. They are not in a TabBar, because Windows would show those tabs at the top.
+         BottomNav draws the bar at the bottom of each page instead, the same on every platform. -->
+    <ShellContent
+        Title="Home"
+        Route="home"
+        ContentTemplate="{DataTemplate views:HomePage}" />
+
+    <ShellContent
+        Title="Exercise"
+        Route="exercise"
+        ContentTemplate="{DataTemplate views:ExercisePage}" />
+
+    <ShellContent
+        Title="Progress"
+        Route="progress"
+        ContentTemplate="{DataTemplate views:ProgressPage}" />
+
+    <ShellContent
+        Title="Sleep"
+        Route="sleep"
+        ContentTemplate="{DataTemplate views:SleepPage}" />
+
+    <ShellContent
+        Title="Heart rate"
+        Route="heart"
+        ContentTemplate="{DataTemplate views:HeartPage}" />
 
 </Shell>

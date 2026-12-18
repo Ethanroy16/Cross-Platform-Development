@@ -1,55 +1,65 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
-
+<?xaml-comp compile="true" ?>
+<!--
+    The one colour scheme for the whole app, based on the dashboard green.
+    Each colour has a light theme version and a "Dark" version for dark mode.
+    ContrastTests checks that the text colours reach 4.5:1 on their backgrounds.
+-->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="HealthTrackingApp.Resources.Styles.Colors">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- General -->
+    <!-- Brand: buttons, headings, links, charts and the selected tab -->
+
+    <Color x:Key="Primary">#0B6B57</Color>
+    <Color x:Key="PrimaryDark">#5FD9BF</Color>
+
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+    <Color x:Key="OnPrimaryDark">#00382D</Color>
+
+    <Color x:Key="PrimaryContainer">#E6F8F3</Color>
+    <Color x:Key="PrimaryContainerDark">#173A32</Color>
+
+
+    <!-- Backgrounds and borders -->
 
     <Color x:Key="PageBackground">#F4F8F6</Color>
-    <Color x:Key="CardBackground">#FFFFFF</Color>
+    <Color x:Key="PageBackgroundDark">#0F1715</Color>
+
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1A2522</Color>
+
+    <Color x:Key="Outline">#DCE7E3</Color>
+    <Color x:Key="OutlineDark">#33433E</Color>
+
+
+    <!-- Text -->
 
     <Color x:Key="TextPrimary">#17211F</Color>
-    <Color x:Key="TextSecondary">#6B7A76</Color>
-    <Color x:Key="TextLight">#9AA8A4</Color>
+    <Color x:Key="TextPrimaryDark">#E3EBE8</Color>
 
-    <Color x:Key="BorderLight">#E3EBE8</Color>
+    <Color x:Key="TextSecondary">#52615D</Color>
+    <Color x:Key="TextSecondaryDark">#A9B8B3</Color>
 
-
-    <!-- Home -->
-
-    <Color x:Key="HomeGreen">#19B89A</Color>
-    <Color x:Key="HomeLight">#E6F8F3</Color>
+    <Color x:Key="Error">#B3261E</Color>
+    <Color x:Key="ErrorDark">#FFB4AB</Color>
 
 
-    <!-- Exercise -->
+    <!-- Dashboard tiles only. Steps uses the brand colours above. -->
 
-    <Color x:Key="ExerciseOrange">#FF8A3D</Color>
-    <Color x:Key="ExerciseLight">#FFF1E7</Color>
+    <Color x:Key="Water">#0F6288</Color>
+    <Color x:Key="WaterDark">#8FD3F5</Color>
+    <Color x:Key="WaterContainer">#EAF7FF</Color>
+    <Color x:Key="WaterContainerDark">#12303D</Color>
 
+    <Color x:Key="Sleep">#5B43CF</Color>
+    <Color x:Key="SleepDark">#C6BBFF</Color>
+    <Color x:Key="SleepContainer">#F1EDFF</Color>
+    <Color x:Key="SleepContainerDark">#2A2350</Color>
 
-    <!-- Progress -->
-
-    <Color x:Key="ProgressBlue">#3B82F6</Color>
-    <Color x:Key="ProgressLight">#EAF2FF</Color>
-
-
-    <!-- Sleep -->
-
-    <Color x:Key="SleepPurple">#7C5CFC</Color>
-    <Color x:Key="SleepLight">#F1EDFF</Color>
-
-
-    <!-- Heart -->
-
-    <Color x:Key="HeartRed">#FF4D6D</Color>
-    <Color x:Key="HeartLight">#FFF0F3</Color>
-
-
-    <!-- Profile -->
-
-    <Color x:Key="ProfileTeal">#00A896</Color>
-    <Color x:Key="ProfileLight">#E6F7F5</Color>
+    <Color x:Key="Heart">#B8284A</Color>
+    <Color x:Key="HeartDark">#FFB1C0</Color>
+    <Color x:Key="HeartContainer">#FFF0F3</Color>
+    <Color x:Key="HeartContainerDark">#43202A</Color>
 
 </ResourceDictionary>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.HeartPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:HealthTrackingApp.Controls"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:HeartViewModel"
+    Title="Heart rate"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView>
+            <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource PageTitle}" Text="Heart rate" />
+                    <Label Style="{StaticResource SecondaryText}" Text="View your recent heart rate readings." />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Style="{StaticResource CardTitle}" Text="Latest reading" />
+                        <Label Style="{StaticResource BigNumber}" Text="{Binding Latest.Value}" />
+                        <Label Text="{Binding Latest.Caption}" />
+                        <Label Style="{StaticResource SecondaryText}" Text="{Binding Latest.Status}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Command="{Binding RecordCommand}" Text="Record heart rate" />
+                <Button Command="{Binding HistoryCommand}" Style="{StaticResource SecondaryButton}" Text="View heart rate trend" />
+
+                <Label Style="{StaticResource SectionTitle}" Text="Recent readings" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recent}" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HistoryItem">
+                            <Border Style="{StaticResource Card}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding When}" />
+                                    <Label Grid.Column="1" Style="{StaticResource CardTitle}" Text="{Binding Value}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BottomNav Grid.Row="1" Selected="Heart" />
+
+    </Grid>
+
+</views:BasePage>

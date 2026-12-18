@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:SettingsViewModel"
+    Title="Settings">
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="16">
+
+            <Label Style="{StaticResource SecondaryText}" Text="Changes are saved straight away. Your goals are in Edit profile." />
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Dark mode" />
+                        <Label Style="{StaticResource SecondaryText}" Text="Use dark colours throughout the app" />
+                    </VerticalStackLayout>
+                    <Switch
+                        Grid.Column="1"
+                        IsToggled="{Binding DarkMode}"
+                        SemanticProperties.Description="Dark mode" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource CardTitle}" Text="Daily reminder" />
+                            <Label Style="{StaticResource SecondaryText}" Text="{Binding ReminderDescription}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsEnabled="{Binding CanRemind}"
+                            IsToggled="{Binding RemindersEnabled}"
+                            SemanticProperties.Description="Daily reminder" />
+                    </Grid>
+                    <TimePicker
+                        IsVisible="{Binding RemindersEnabled}"
+                        SemanticProperties.Description="Reminder time"
+                        Time="{Binding ReminderTime}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Your data" />
+                        <Label Style="{StaticResource SecondaryText}" Text="Export every record as a file that opens in Excel." />
+                    </VerticalStackLayout>
+                    <Button Command="{Binding ExportCommand}" Style="{StaticResource SecondaryButton}" Text="Export data" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource CardTitle}" Text="Sample data" />
+                        <Label Style="{StaticResource SecondaryText}" Text="Adds 30 days of made-up records so you can try the charts." />
+                    </VerticalStackLayout>
+                    <Button Command="{Binding AddSampleDataCommand}" Style="{StaticResource SecondaryButton}" Text="Add sample data" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Command="{Binding AboutCommand}" Style="{StaticResource SecondaryButton}" Text="About this app" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:BasePage>

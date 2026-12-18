@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.StartupPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:StartupViewModel"
+    Title="HealthTrack"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Padding="24" Spacing="24" VerticalOptions="Center">
+
+        <Label HorizontalTextAlignment="Center" Style="{StaticResource PageTitle}" Text="HealthTrack" />
+
+        <ActivityIndicator
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            SemanticProperties.Description="The app is starting" />
+
+        <Button
+            Command="{Binding LoadCommand}"
+            HorizontalOptions="Center"
+            IsVisible="{Binding HasFailed}"
+            Text="Try again" />
+
+    </VerticalStackLayout>
+
+</views:BasePage>

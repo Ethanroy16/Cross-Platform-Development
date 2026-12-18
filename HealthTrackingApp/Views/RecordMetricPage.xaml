@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- One form for steps, water, heart rate and weight. -->
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.RecordMetricPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:RecordMetricViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="8">
+
+            <Label Style="{StaticResource FieldLabel}" Text="{Binding ValueLabel}" />
+            <Entry
+                Keyboard="Numeric"
+                MaxLength="7"
+                SemanticProperties.Description="{Binding ValueLabel}"
+                Text="{Binding ValueText}" />
+
+            <Label Style="{StaticResource FieldLabel}" Text="Date and time" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <DatePicker Date="{Binding Date}" SemanticProperties.Description="Date" />
+                <TimePicker
+                    Grid.Column="1"
+                    SemanticProperties.Description="Time"
+                    Time="{Binding Time}" />
+            </Grid>
+
+            <Label Style="{StaticResource FieldLabel}" Text="Notes (optional)" />
+            <Editor
+                MaxLength="500"
+                Placeholder="Add any notes"
+                SemanticProperties.Description="Notes, optional"
+                Text="{Binding Notes}" />
+
+            <Label
+                IsVisible="{Binding HasErrors}"
+                Style="{StaticResource ErrorText}"
+                Text="{Binding ErrorMessage}" />
+
+            <Button
+                Margin="0,12,0,0"
+                Command="{Binding SaveCommand}"
+                Text="Save" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:BasePage>

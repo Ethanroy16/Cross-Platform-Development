@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<views:BasePage
+    x:Class="HealthTrackingApp.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:HealthTrackingApp.Views"
+    xmlns:vm="clr-namespace:HealthTrackingApp.ViewModels"
+    x:DataType="vm:ProfileViewModel"
+    Title="My profile">
+
+    <views:BasePage.Resources>
+        <DataTemplate x:Key="DetailRow" x:DataType="vm:DetailItem">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Style="{StaticResource SecondaryText}" Text="{Binding Label}" />
+                <Label Grid.Column="1" Style="{StaticResource CardTitle}" Text="{Binding Value}" />
+            </Grid>
+        </DataTemplate>
+    </views:BasePage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="16">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Style="{StaticResource BigNumber}"
+                        Text="{Binding FullName}" />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        IsVisible="{Binding HasEmail}"
+                        Style="{StaticResource SecondaryText}"
+                        Text="{Binding Email}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource SectionTitle}" Text="Personal information" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout
+                    BindableLayout.ItemTemplate="{StaticResource DetailRow}"
+                    BindableLayout.ItemsSource="{Binding Details}"
+                    Spacing="12" />
+            </Border>
+
+            <Label Style="{StaticResource SectionTitle}" Text="Goals" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout
+                    BindableLayout.ItemTemplate="{StaticResource DetailRow}"
+                    BindableLayout.ItemsSource="{Binding Goals}"
+                    Spacing="12" />
+            </Border>
+
+            <Button Command="{Binding EditCommand}" Text="Edit profile and goals" />
+            <Button Command="{Binding SettingsCommand}" Style="{StaticResource SecondaryButton}" Text="Settings" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</views:BasePage>

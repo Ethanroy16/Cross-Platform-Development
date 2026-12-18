@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView
+    x:Class="HealthTrackingApp.Controls.BottomNav"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- The icons are black, so in dark mode every item keeps a lighter background to stay readable. -->
+    <ContentView.Resources>
+
+        <Style x:Key="NavItem" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Padding" Value="4,6" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="Selection">
+                        <VisualState x:Name="Unselected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource TextSecondaryDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryContainer}, Dark={StaticResource PrimaryDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavLabel" TargetType="Label">
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="LineBreakMode" Value="NoWrap" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="Selection">
+                        <VisualState x:Name="Unselected">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondary}, Dark={StaticResource OnPrimaryDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource OnPrimaryDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <!-- Invisible, on top of each item. A real button also works with the keyboard and screen readers. -->
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="MinimumHeightRequest" Value="48" />
+        </Style>
+
+    </ContentView.Resources>
+
+    <Border
+        Margin="12,4,12,12"
+        Padding="6"
+        BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceDark}}"
+        Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+        StrokeShape="RoundRectangle 20"
+        StrokeThickness="1">
+
+        <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="6">
+
+            <!-- HOME -->
+
+            <Border
+                x:Name="HomeItem"
+                AutomationProperties.ExcludedWithChildren="True"
+                Style="{StaticResource NavItem}">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2" VerticalOptions="Center">
+                    <Image
+                        Aspect="AspectFit"
+                        HeightRequest="24"
+                        Source="home.png"
+                        WidthRequest="24" />
+                    <Label x:Name="HomeLabel" Style="{StaticResource NavLabel}" Text="Home" />
+                </VerticalStackLayout>
+            </Border>
+            <Button
+                Clicked="OnItemClicked"
+                CommandParameter="//home"
+                SemanticProperties.Description="Home"
+                Style="{StaticResource NavButton}" />
+
+            <!-- EXERCISE -->
+
+            <Border
+                x:Name="ExerciseItem"
+                Grid.Column="1"
+                AutomationProperties.ExcludedWithChildren="True"
+                Style="{StaticResource NavItem}">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2" VerticalOptions="Center">
+                    <Image
+                        Aspect="AspectFit"
+                        HeightRequest="24"
+                        Source="exercise.png"
+                        WidthRequest="24" />
+                    <Label x:Name="ExerciseLabel" Style="{StaticResource NavLabel}" Text="Exercise" />
+                </VerticalStackLayout>
+            </Border>
+            <Button
+                Grid.Column="1"
+                Clicked="OnItemClicked"
+                CommandParameter="//exercise"
+                SemanticProperties.Description="Exercise"
+                Style="{StaticResource NavButton}" />
+
+            <!-- PROGRESS -->
+
+            <Border
+                x:Name="ProgressItem"
+                Grid.Column="2"
+                AutomationProperties.ExcludedWithChildren="True"
+                Style="{StaticResource NavItem}">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2" VerticalOptions="Center">
+                    <Image
+                        Aspect="AspectFit"
+                        HeightRequest="24"
+                        Source="progress.png"
+                        WidthRequest="24" />
+                    <Label x:Name="ProgressLabel" Style="{StaticResource NavLabel}" Text="Progress" />
+                </VerticalStackLayout>
+            </Border>
+            <Button
+                Grid.Column="2"
+                Clicked="OnItemClicked"
+                CommandParameter="//progress"
+                SemanticProperties.Description="Progress"
+                Style="{StaticResource NavButton}" />
+
+            <!-- SLEEP -->
+
+            <Border
+                x:Name="SleepItem"
+                Grid.Column="3"
+                AutomationProperties.ExcludedWithChildren="True"
+                Style="{StaticResource NavItem}">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2" VerticalOptions="Center">
+                    <Image
+                        Aspect="AspectFit"
+                        HeightRequest="24"
+                        Source="sleep.png"
+                        WidthRequest="24" />
+                    <Label x:Name="SleepLabel" Style="{StaticResource NavLabel}" Text="Sleep" />
+                </VerticalStackLayout>
+            </Border>
+            <Button
+                Grid.Column="3"
+                Clicked="OnItemClicked"
+                CommandParameter="//sleep"
+                SemanticProperties.Description="Sleep"
+                Style="{StaticResource NavButton}" />
+
+            <!-- HEART -->
+
+            <Border
+                x:Name="HeartItem"
+                Grid.Column="4"
+                AutomationProperties.ExcludedWithChildren="True"
+                Style="{StaticResource NavItem}">
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="2" VerticalOptions="Center">
+                    <Image
+                        Aspect="AspectFit"
+                        HeightRequest="24"
+                        Source="heart.png"
+                        WidthRequest="24" />
+                    <Label x:Name="HeartLabel" Style="{StaticResource NavLabel}" Text="Heart" />
+                </VerticalStackLayout>
+            </Border>
+            <Button
+                Grid.Column="4"
+                Clicked="OnItemClicked"
+                CommandParameter="//heart"
+                SemanticProperties.Description="Heart"
+                Style="{StaticResource NavButton}" />
+
+        </Grid>
+
+    </Border>
+
+</ContentView>

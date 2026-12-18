@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../HealthTrackingApp.Tests/HealthTrackingApp.Tests.csproj" Id="29f728f7-73c0-4dde-a164-438d0d74a45f" />
   <Project Path="HealthTrackingApp.csproj" />
 </Solution>

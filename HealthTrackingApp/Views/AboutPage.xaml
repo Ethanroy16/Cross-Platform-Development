@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="HealthTrackingApp.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="About">
+
+    <ScrollView>
+        <VerticalStackLayout MaximumWidthRequest="720" Padding="24" Spacing="16">
+
+            <Label Style="{StaticResource PageTitle}" Text="HealthTrack" />
+            <Label Text="HealthTrack helps you record your daily health and activity and see how it changes over time." />
+
+            <Label Style="{StaticResource SectionTitle}" Text="What you can track" />
+            <Label Text="Steps, water, exercise, sleep, heart rate and weight. Each one has a history with a 7 day and a 30 day chart." />
+
+            <Label Style="{StaticResource SectionTitle}" Text="Please note" />
+            <Label Text="This app gives general information only. It is not medical advice." />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>HealthTrackingApp.Tests</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<!-- The models, services and ViewModels do not use .NET MAUI, so the tests compile them directly.
+	     This lets the tests run on the computer without an emulator. -->
+	<ItemGroup>
+		<Compile Include="..\HealthTrackingApp\AppRoutes.cs" Link="App\AppRoutes.cs" />
+		<Compile Include="..\HealthTrackingApp\Data\**\*.cs" LinkBase="App\Data" />
+		<Compile Include="..\HealthTrackingApp\Models\**\*.cs" LinkBase="App\Models" />
+		<Compile Include="..\HealthTrackingApp\Services\**\*.cs" LinkBase="App\Services" />
+		<Compile Include="..\HealthTrackingApp\ViewModels\**\*.cs" LinkBase="App\ViewModels" />
+
+		<None Include="..\HealthTrackingApp\Resources\Styles\Colors.xaml" Link="Colors.xaml" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+		<PackageReference Include="xunit" Version="2.9.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Xunit" />
+	</ItemGroup>
+
+</Project>
